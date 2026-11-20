@@ -50,7 +50,7 @@ the eight architectures tested.
 | `04_evaluate.py` | pixel-level comparison on PSDD (Table IV, Fig. 9(a)) |
 | `05_detector.py` | YOLO datasets and training (Tables V–VI, Figs. 10–12) |
 | `06_assist.py` | two-layer box refinement (Table VII, Fig. 13) |
-| `07_operators.py` | conventional-operator rows of Table IV and Fig. 9 |
+| `07_operators.py` | independent tile-level implementation of the conventional operators; the paper's Table IV values come from `psdd_valthr_v56.py` |
 | `08_transfer.py` | IPSD columns of Table IV and Fig. 9(b), with one scalar calibration |
 | `09_tcr.py` | target-to-clutter ratios cited in Sec. III-C (no table in the paper) |
 | `10_sizes.py` | parameter, FLOP, and FPS inventory (auxiliary) |

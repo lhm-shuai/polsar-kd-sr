@@ -31,8 +31,9 @@ def psmv(Ps, Pm, Pv):
 
     With A = exp( (-0.72197366 - Ps) * Pv ) / ( Pm^2 + 1.0250757 ):
 
-        B = sin(sin(sin(cos(A^8 + 0.48293668))))
-        Psmv = [ B^2 / (0.61469054 * 0.49011374) ]^8
+        t = sin( cos(A^8 + 0.48293668) ) / 0.61469054
+        t = sin( sin(t) )
+        Psmv = sin( t^2 / 0.49011374 )^8
 
     This is the complexity-29 point of the seed-666 Pareto front and the
     expression behind the Psmv row of Table IV (AUC 98.7%).
