@@ -71,6 +71,7 @@ The authoritative figure/table map is
 | `scripts/09_tcr.py` | target-to-clutter ratios |
 | `scripts/10_sizes.py` | parameter, FLOP and FPS inventory |
 | `scripts/figures/make_fig07.py` | Fig. 7, four soft-label panels |
+| `scripts/figures/make_fig07_strip.py` | Fig. 7, page-wide 1×4 strip |
 | `scripts/figures/make_fig11.py` | Fig. 11, PR curves of 13 detectors |
 | `scripts/figures/make_fig15.py` | Fig. 15, IPSD ROC of fourteen representations |
 
