@@ -1,0 +1,15 @@
+﻿Representation,AUC (%)
+Pmv (ours),98.6
+PMS,97.6
+SPAN,96.5
+PNF,94.2
+Pm,87.2
+|SHH|²,83.1
+|SVV|²,72.9
+Pv,67.0
+MPWF,66.0
+Ph,65.1
+|SHH−SVV|²,63.7
+|SHV|²,62.9
+Pd,61.2
+Ps,49.5

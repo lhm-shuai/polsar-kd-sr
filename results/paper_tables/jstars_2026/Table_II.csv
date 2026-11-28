@@ -1,0 +1,15 @@
+﻿Representation,PSDD (dB),IPSD (dB)
+Pmv (ours),26.2,32.7
+Pd,24.2,16.0
+|SHH|² (single-look),20.4,15.8
+|SHV|² (single-look),19.2,26.7
+MPWF,18.6,23.5
+Pm,18.4,16.8
+PNF,17.9,16.8
+SPAN (total power),16.9,16.8
+Ph (helix power),16.3,24.5
+|SHH−SVV|² (Pauli difference),15.9,22.8
+Pv,15.8,19.3
+PMS (maximum synthesis),15.7,15.5
+|SVV|² (single-look),14.5,17.0
+Ps,6.5,15.1

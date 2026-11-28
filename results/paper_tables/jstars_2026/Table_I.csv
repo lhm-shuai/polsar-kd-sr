@@ -1,0 +1,31 @@
+﻿Parameter,Value
+Data and splits,
+Patch size / overlap (px),256 × 256 / 30
+"Pixel-level split, train / test (scenes)",18 / 5
+"Detection split, train / val / test (patches)",949 / 271 / 137
+"Sampling ratio, ship to background",1:2
+Teacher and symbolic search,
+Teacher MLP layers,3–64–64–1
+Teacher parameters,4481
+Teacher learning rate / batch size,0.001 / 256
+"Search budget, islands × individuals × generations",100 × 27 × 300
+Constant c of the selected descriptor,0.2043
+Detector and training,
+Detector parameters (M),3.01
+SPM parameters,899
+Optimizer / schedule,"AdamW, cosine decay, warm-up 3"
+Initialization,"Random (YOLO), COCO (MMDetection)"
+Framework,"Ultralytics 8.4, MMDetection 3.3"
+GPU,"RTX 4060 Laptop, 8 GB"
+"Epochs, YOLO / MMDetection",200 / 12
+Batch size / input size (px),8 / 640
+Initial / final learning rate,0.002 / 0.00002
+Weight decay,0.0005
+Mosaic probability / close epochs,1.0 / 10
+Seeds,"0, 1, 2"
+DSL weight λ / threshold τ,0.2 / 0.4
+DSL levels / weights,"P3, P4 / 2.0, 1.0"
+DSL warm-up / ramp (epochs),60 / 20
+SCM threshold Td,0.4662
+SCM minimum area (px),4
+NMS IoU,0.5

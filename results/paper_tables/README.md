@@ -1,8 +1,16 @@
 # Paper table sources
 
-These files contain the values used in the manuscript. The paper has seven
-content tables (I–VII); the CSV names retain their earlier numbering, and the
-mapping below is the authoritative one.
+## Current manuscript (JSTARS 2026)
+
+The current manuscript has **six** content tables (I–VI). Their CSV files and
+mapping are in [`jstars_2026/`](jstars_2026/README.md). Use that folder for the
+submitted paper; the files below retain the earlier seven-table numbering.
+
+## Earlier draft (seven tables, kept for traceability)
+
+These files contain the values used in the earlier manuscript. The paper then had
+seven content tables (I–VII); the CSV names retain their even earlier numbering,
+and the mapping below is the authoritative one.
 
 | File | Paper item | Notes |
 |---|---|---|

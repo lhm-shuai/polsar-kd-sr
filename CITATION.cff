@@ -2,16 +2,18 @@ cff-version: 1.2.0
 message: "If you use this code, please cite the paper."
 title: "Feedback-Learning-Based Polarimetric Scattering Representation for PolSAR Ship Detection"
 abstract: >-
-  Code and result tables for a feedback-learning pipeline for PolSAR ship
-  detection. A multilayer-perceptron teacher converts pixel-level hard labels
-  into continuous ship membership, and a symbolic-regression search fits a
-  closed-form polarimetric descriptor under an accuracy-complexity trade-off.
-  The repository covers the complexity-6 and complexity-29 descriptors, the
-  eight-detector comparison, the pixel-level and target-to-clutter analyses,
-  the soft-label and operator-set ablations, the two-layer box refinement, and
-  the zero-training transfer to IPSD with one scalar calibration.
-version: "v1.1"
-date-released: "2026-11-02"
+  Code, figure scripts and result tables for a feedback-learning pipeline for
+  PolSAR ship detection. A multilayer-perceptron teacher converts pixel-level
+  hard labels into continuous ship membership, and a symbolic-regression search
+  fits a closed-form polarimetric descriptor under an accuracy-complexity
+  trade-off. The repository covers the complexity-6 and complexity-29
+  descriptors, the 13-detector comparison (SPD-Net with SPM/DSL plus 12
+  baselines), the pixel-level and target-to-clutter analyses, the soft-label
+  and operator-set ablations, the scattering-contour module, and the
+  zero-training transfer to IPSD with one scalar calibration. Figures 7, 11 and
+  15 can be regenerated from the bundled figure data.
+version: "v1.2"
+date-released: "2026-11-29"
 authors:
   - family-names: Liu
     given-names: Haomiao

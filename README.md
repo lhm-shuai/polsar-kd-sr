@@ -1,6 +1,11 @@
 # Feedback-Learning-Based Polarimetric Scattering Representation for PolSAR Ship Detection
 
-Code and result tables for the paper by Haomiao Liu, Sinong Quan, and Zhihao Cai.
+Code, figure scripts and result tables for the paper by Haomiao Liu, Sinong Quan,
+and Zhihao Cai.
+
+> **Status.** The manuscript is under review at *IEEE JSTARS*. The manuscript
+> files are therefore not redistributed in this repository; the code, figure
+> scripts and table sources are provided for reproducibility.
 
 The pipeline has three stages. A small multilayer-perceptron teacher is trained
 on pixel-level hard labels and outputs a continuous ship-membership map. An
@@ -15,15 +20,21 @@ Pmv = exp(-c / (Pm + Pv)),    c = 0.20430441
 a six-node closed form. Its value is a bounded, auditable, unit-interval
 membership score that replaces the `Pm` channel of a detector. The
 complexity-29 descriptor, reported as `Psmv`, is included as the high-complexity
-counterpart. The detector experiments use eight COCO-pretrained networks:
-YOLOv8, YOLOv11, YOLOv12, YOLO26, RetinaNet, Faster R-CNN, SSD, and PAA.
+counterpart.
 
-The paper compares these networks with the baseline `[Pm, Pv, Ps]` input and
-with the descriptor-based input. It also reports pixel-level discrimination,
-target-to-clutter ratio, zero-training transfer to IPSD, the soft-label and
-operator-set ablations, and a two-layer decision that refines detector boxes
-with the explicit descriptor. The repository does not claim generality beyond
-the eight architectures tested.
+The descriptor is injected into a single-stage detector through a
+scattering-pattern module (SPM) and a descriptor-supervision loss (DSL); the
+resulting detector is **SPD-Net**. A scattering contour module (SCM) then
+returns the ship contour inside each box. The paper compares SPD-Net with
+**12 detectors** (13 including SPD-Net): Faster R-CNN, Grid R-CNN, RetinaNet,
+SSD, RTMDet, YOLOv5, YOLOv8, YOLOv10, YOLOv11, YOLOv12, YOLO26 and
+Deformable-DETR. It also reports pixel-level discrimination of fourteen
+representations, target-to-clutter ratio (TCR), zero-training transfer to IPSD,
+and the soft-label, operator-set and SPM/DSL ablations.
+
+The current manuscript has **15 figures** and **six content tables (I–VI)**.
+The authoritative figure/table map is
+[`docs/FIGURE_TABLE_MAP.md`](docs/FIGURE_TABLE_MAP.md).
 
 ## Repository layout
 
@@ -36,31 +47,38 @@ the eight architectures tested.
 | `src/sr.py` | Sec. II-B | PySR search and Pareto selection |
 | `src/evaluate.py` | Sec. III-C | pixel metrics, ROC, raw-sum baseline, CFAR reference |
 | `src/detector.py` | Sec. III-D | sliced YOLO dataset and single-class training |
-| `src/assist.py` | Sec. II-C/III-E | two-step in-box descriptor decision |
-| `results/mined_descriptor.txt` | Sec. II-B/III-B | the complexity-6 and complexity-29 descriptors |
-| `results/paper_tables/` | Tables III–VII | table sources; mapping below |
+| `src/assist.py` | Sec. II-C | in-box descriptor decision / contour refinement |
+| `results/mined_descriptor.txt` | Sec. II-B | the complexity-6 and complexity-29 descriptors |
+| `results/paper_tables/jstars_2026/` | Tables I–VI | **current** manuscript tables |
+| `results/paper_tables/` | earlier draft | legacy seven-table numbering, kept for traceability |
+| `results/figure_data/` | Figs. 7, 11, 15 | inputs for the three figure scripts |
+| `results/figures/` | Figs. 7, 11, 15 | regenerated panels |
+| `scripts/figures/` | Figs. 7, 11, 15 | figure scripts |
+| `docs/FIGURE_TABLE_MAP.md` | all figures/tables | current numbering → script/data |
 
 ## Scripts and paper items
 
 | Script | Produces |
 |---|---|
-| `01_teacher.py` | teacher metrics and soft labels (Fig. 6; input to Table III) |
-| `02_search.py` | Pareto front and candidate descriptors (Table III, Fig. 7); operator-set ablation (Fig. 15) |
-| `03_seeds.py` | five-seed stability (Fig. 7) |
-| `04_evaluate.py` | pixel-level comparison on PSDD (Table IV, Fig. 9(a)) |
-| `05_detector.py` | YOLO datasets and training (Tables V–VI, Figs. 10–12) |
-| `06_assist.py` | two-layer box refinement (Table VII, Fig. 13) |
-| `07_operators.py` | independent tile-level implementation of the conventional operators; the paper's Table IV values come from `psdd_valthr_v56.py` |
-| `08_transfer.py` | IPSD columns of Table IV and Fig. 9(b), with one scalar calibration |
-| `09_tcr.py` | target-to-clutter ratios cited in Sec. III-C (no table in the paper) |
-| `10_sizes.py` | parameter, FLOP, and FPS inventory (auxiliary) |
+| `scripts/01_teacher.py` | teacher metrics and soft labels |
+| `scripts/02_search.py` | Pareto front and candidate descriptors; operator-set ablation |
+| `scripts/03_seeds.py` | multi-seed stability |
+| `scripts/04_evaluate.py` | pixel-level comparison on PSDD |
+| `scripts/05_detector.py` | YOLO datasets and training |
+| `scripts/06_assist.py` | in-box descriptor decision / SCM-style refinement |
+| `scripts/07_operators.py` | tile-level implementation of the conventional operators |
+| `scripts/08_transfer.py` | IPSD columns, with one scalar calibration |
+| `scripts/09_tcr.py` | target-to-clutter ratios |
+| `scripts/10_sizes.py` | parameter, FLOP and FPS inventory |
+| `scripts/figures/make_fig07.py` | Fig. 7, four soft-label panels |
+| `scripts/figures/make_fig11.py` | Fig. 11, PR curves of 13 detectors |
+| `scripts/figures/make_fig15.py` | Fig. 15, IPSD ROC of fourteen representations |
 
-The `ipsd_*` scripts re-derive the cross-dataset numbers under the
-documented erosion, label-screening, and operating-point protocols and write
-their own JSON. The paper reports the 1:2 balanced IPSD columns and describes
-them as zero-training transfer: the descriptor constant is tied to the power
-scale, so one scalar calibration is applied to `Pm + Pv` and the expression is
-unchanged.
+The `ipsd_*` scripts re-derive the cross-dataset numbers under the documented
+erosion, label-screening and operating-point protocols and write their own JSON.
+The paper reports the 1:2 balanced IPSD columns as zero-training transfer: the
+descriptor constant is tied to the power scale, so one scalar calibration is
+applied to `Pm + Pv` and the expression is unchanged.
 
 ## Install
 
@@ -71,8 +89,8 @@ pip install -r requirements.txt
 ```
 
 PySR needs Julia; the first run installs it automatically. The reported runs
-used PySR 1.5.9 on Julia 1.11.9 with `torch` 2.8+cu128. The detector stage
-uses Ultralytics (AGPL-3.0; see *Licences*).
+used PySR 1.5.9 on Julia 1.11.9 with `torch` 2.8+cu128. The detector stage uses
+Ultralytics (AGPL-3.0; see *Licences*).
 
 ## Data
 
@@ -80,10 +98,10 @@ The datasets are not redistributed here.
 
 - **PSDD** is the benchmark of Gao et al., *PSDD: A benchmark PolSAR dataset for
   CNN performance evaluation of ship detection*, IEEE AESM, 2026. It contains
-  23 scenes, 1,357 patches, and 2,577 ship boxes from GF-3, AIRSAR, and
+  23 scenes, 1,357 patches and 2,577 ship boxes from GF-3, AIRSAR and
   Radarsat-2.
-- **IPSD** is the third-party set released with MaOutCNN. It contains 934
-  images of 256×256 pixels and is used only for the cross-dataset check.
+- **IPSD** is the third-party set released with MaOutCNN. It contains 934 images
+  of 256×256 pixels and is used only for the cross-dataset check.
 
 Every path a script reads or writes comes from `configs/default.yaml`. Point the
 `paths:` block at your copy:
@@ -127,7 +145,7 @@ python scripts/02_search.py --features Pm,Pv --tag dual        # feature-subset 
 python scripts/02_search.py --operators arithmetic --tag ops_a
 python scripts/02_search.py --operators with_exp   --tag ops_b
 python scripts/02_search.py --operators full       --tag ops_c
-python scripts/03_seeds.py                                     # Fig. 7 stability
+python scripts/03_seeds.py
 ```
 
 **Pixel-level evaluation.**
@@ -140,10 +158,9 @@ The output includes `Pm + Pv` next to `Pmv`, so the effect of the monotone
 mapping can be checked directly.
 
 **Detectors.** The YOLO family is trained from COCO-pretrained weights with
-640×640 input, batch 8, AdamW, and 300 epochs for three-channel inputs or 200
-epochs for single-channel inputs. The learning rates are 0.002 and 0.0005.
-The MMDetection networks use the official configurations, SGD with AMP, batch
-4, and 12 epochs. Their metrics are in
+640×640 input, batch 8, AdamW, 200 epochs for real-time detectors (12 epochs for
+the MMDetection baselines). The learning rates are 0.002 (initial) and
+0.00002 (final). MMDetection metrics are in
 `results/paper_tables/mmdet_revalidation.csv`.
 
 ```bash
@@ -153,33 +170,42 @@ python scripts/05_detector.py train --data-yaml configs/detector_data.yaml \
     --model yolov8n.yaml --name yolov8n_PmvPvPs
 ```
 
-**Two-layer refinement.**
+**SCM / in-box refinement.**
 
 ```bash
 python scripts/06_assist.py --weights runs/detect/pmv/weights/best.pt --split test
 ```
 
-The generic layer applies a high threshold to find ship seeds, grows them into
-the low-threshold descriptor region along the 8-neighborhood, removes connected
-components below the area floor, and tightens the box to the remaining pixels.
+The module applies a calibrated threshold to the descriptor inside a candidate
+box, grows ship seeds, removes components below the area floor, fills holes and
+tightens the box to the retained pixels.
 
 ## Result tables
 
-File names keep their original numbering; the paper numbering below is the
-authoritative one.
+Current manuscript (six tables):
 
-| File | Paper item | Notes |
-|---|---|---|
-| `table_ii_pareto.csv` | Table III, Fig. 7 | seed-666 Pareto front; complexity 6 is `Pmv`, complexity 29 is `Psmv` |
-| `table_iii_seeds.csv` | Fig. 7 | five official seeds |
-| `table_iv_pixel.csv` | Table IV | 12 methods on PSDD and IPSD |
-| `table_v_single_channel.csv` | Table V | YOLOv8 single-channel inputs |
-| `table_vi_three_channel.csv` | Table V | YOLOv8 three-channel combinations |
-| `table_vii_yolo.csv` | Table VI | eight detectors, baseline and descriptor input |
-| `table_viii_two_layer.csv` | Table VII | three two-layer schemes reported in the paper |
-| `table_ipsd_balanced.json` | Table IV, Fig. 9(b) | IPSD balanced-set scores and the scalar calibration |
-| `detector_revalidation.csv` | source | YOLO runs, including the raw-sum row |
-| `mmdet_revalidation.csv` | source | RetinaNet, Faster R-CNN, SSD, and PAA runs |
+| File | Paper item |
+|---|---|
+| `results/paper_tables/jstars_2026/Table_I.csv` | Table I — experimental parameters |
+| `Table_II.csv` | Table II — TCR of fourteen representations |
+| `Table_III.csv` | Table III — PSDD detectors (P/R/mAP50/F1/Params/FLOPs/FPS) |
+| `Table_IV.csv` | Table IV — IPSD detectors (same columns) |
+| `Table_V.csv` | Table V — pixel-level AUC (%) on IPSD |
+| `Table_VI.csv` | Table VI — descriptor/SPM/DSL ablation |
+
+The legacy files in `results/paper_tables/` keep the earlier seven-table
+numbering; their mapping is documented in `results/paper_tables/README.md`.
+
+## Reproducing Figs. 7, 11 and 15
+
+```bash
+python scripts/figures/make_fig07.py
+python scripts/figures/make_fig11.py
+python scripts/figures/make_fig15.py
+```
+
+They read only `results/figure_data/` and write to `results/figures/`; no
+dataset download is needed.
 
 ## Licences and data availability
 
