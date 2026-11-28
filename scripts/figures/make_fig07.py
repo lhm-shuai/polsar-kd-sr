@@ -60,6 +60,7 @@ def load_roc(name):
 
 def save(ax, path):
     ax.figure.savefig(path, dpi=500, facecolor="white")
+    ax.figure.savefig(path.replace(".png", ".pdf"), facecolor="white")
     plt.close(ax.figure)
     print("saved", path)
 

@@ -15,7 +15,7 @@ is under review.
 | 4 | Symbolic-regression principle | `07_论文图件/图32_用户SVG图/符号回归.png` |
 | 5 | SPD-Net architecture | `07_论文图件/图20_SPD结构_期刊风/` |
 | 6 | SPM module | `07_论文图件/图32_用户SVG图/SPM.png` |
-| 7 | Soft-label generation, four panels (page-wide 1×4 in the paper) | **`scripts/figures/make_fig07.py`** → panels; **`make_fig07_strip.py`** → `Fig07_strip.png` |
+| 7 | Soft-label generation, four panels (page-wide 1×4 in the paper) | **`scripts/figures/make_fig07.py`** → panels; **`make_fig07_strip.py`** → `Fig07_strip.png`; vector `Fig07_vector_1x4.pdf` |
 | 8 | Hard/soft labels on GF-3 | `07_论文图件/Fig15_hard_to_soft_label.png` (panels a–c) |
 | 9 | Pseudocolor of fourteen representations | `07_论文图件/图08_十四表征_草稿E.png` |
 | 10 | Accuracy–complexity Pareto front | `07_论文图件/Fig09_pareto_front.png` |
