@@ -2,7 +2,7 @@
 """Zero-training DEPLOYMENT comparison (operating-point metrics).
 
 Motivation: AUC is threshold-free, so it lets a statistic implicitly adapt to
-IPSD's power scale; the zero-training claim of the paper is that the operating
+IPSD's power scale; the training-free claim of the paper is that the operating
 point selected on PSDD transfers unchanged.  This script therefore
 
   1. on PSDD (23 full scenes, box-proxy protocol: positives = pixels inside

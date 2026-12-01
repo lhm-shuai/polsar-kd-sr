@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Fig. 15 -- IPSD ROC of the fourteen representations, Cai-style wider frame.
+"""Fig. 15 -- IPSD ROC of the 14 representations, Cai-style wider frame.
 
 Data: 05_结果与中间数据/out/roc_ipsd_14_c3_pnf.json
 Output: 07_论文图件/Fig15_ipsd_roc_wide.png

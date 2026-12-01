@@ -13,7 +13,7 @@ Note on two baselines that are easy to leave out and should not be:
                    of this sum, so it has the *same* AUC and essentially the same
                    accuracy. The value of the descriptor is that it is closed
                    form, costs three floating-point operations, and saturates
-                   like a membership probability - not that it ranks better.
+                   like a ship probability - not that it ranks better.
   * P_SPAN         The total scattering power, the classic handcrafted baseline.
 """
 from __future__ import annotations

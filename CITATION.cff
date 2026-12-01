@@ -4,13 +4,13 @@ title: "Feedback-Learning-Based Polarimetric Scattering Representation for PolSA
 abstract: >-
   Code, figure scripts and result tables for a feedback-learning pipeline for
   PolSAR ship detection. A multilayer-perceptron teacher converts pixel-level
-  hard labels into continuous ship membership, and a symbolic-regression search
+  hard labels into continuous ship probability, and a symbolic-regression search
   fits a closed-form polarimetric descriptor under an accuracy-complexity
   trade-off. The repository covers the complexity-6 and complexity-29
   descriptors, the 13-detector comparison (SPD-Net with SPM/DSL plus 12
   baselines), the pixel-level and target-to-clutter analyses, the soft-label
-  and operator-set ablations, the scattering-contour module, and the
-  zero-training transfer to IPSD with one scalar calibration. Figures 7, 11 and
+  and operator-set ablations, the ship-contour module, and the
+  training-free transfer to IPSD with one scalar calibration. Figures 7, 11 and
   15 can be regenerated from the bundled figure data.
 version: "v1.2"
 date-released: "2026-11-29"
@@ -33,5 +33,5 @@ keywords:
   - PolSAR
   - ship detection
   - symbolic regression
-  - knowledge distillation
+  - teacher–student soft-label generation
   - explicit descriptor

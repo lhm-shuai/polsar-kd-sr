@@ -12,7 +12,7 @@ Low-complexity descriptor (Pmv, Eq. (13))
     exp(-c/x) is strictly monotone in x = Pm + Pv, so the descriptor has the
     same ranking and AUC as the raw sum. Its value is a closed form, costs
     three operations, and maps to (0, 1) with the saturation behaviour of a
-    membership probability. scripts/04_evaluate.py prints both the descriptor
+    ship probability. scripts/04_evaluate.py prints both the descriptor
     and the raw sum so the mapping can be checked directly.
 
 

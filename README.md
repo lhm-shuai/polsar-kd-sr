@@ -8,7 +8,7 @@ and Zhihao Cai.
 > scripts and table sources are provided for reproducibility.
 
 The pipeline has three stages. A small multilayer-perceptron teacher is trained
-on pixel-level hard labels and outputs a continuous ship-membership map. An
+on pixel-level hard labels and outputs a continuous ship-probability map. An
 evolutionary symbolic-regression search (NSGA-II, through PySR) fits that map
 under an explicit accuracy–complexity trade-off. The selected low-complexity
 descriptor is
@@ -18,18 +18,18 @@ Pmv = exp(-c / (Pm + Pv)),    c = 0.20430441
 ```
 
 a six-node closed form. Its value is a bounded, auditable, unit-interval
-membership score that replaces the `Pm` channel of a detector. The
+ship-probability score that replaces the `Pm` channel of a detector. The
 complexity-29 descriptor, reported as `Psmv`, is included as the high-complexity
 counterpart.
 
 The descriptor is injected into a single-stage detector through a
 scattering-pattern module (SPM) and a descriptor-supervision loss (DSL); the
-resulting detector is **SPD-Net**. A scattering contour module (SCM) then
+resulting detector is **SPD-Net**. A ship-contour module (SCM) then
 returns the ship contour inside each box. The paper compares SPD-Net with
 **12 detectors** (13 including SPD-Net): Faster R-CNN, Grid R-CNN, RetinaNet,
 SSD, RTMDet, YOLOv5, YOLOv8, YOLOv10, YOLOv11, YOLOv12, YOLO26 and
-Deformable-DETR. It also reports pixel-level discrimination of fourteen
-representations, target-to-clutter ratio (TCR), zero-training transfer to IPSD,
+Deformable-DETR. It also reports pixel-level discrimination of 14
+representations, target-to-clutter ratio (TCR), training-free transfer to IPSD,
 and the soft-label, operator-set and SPM/DSL ablations.
 
 The current manuscript has **15 figures** and **six content tables (I–VI)**.
@@ -73,11 +73,11 @@ The authoritative figure/table map is
 | `scripts/figures/make_fig07.py` | Fig. 7, four soft-label panels |
 | `scripts/figures/make_fig07_strip.py` | Fig. 7, page-wide 1×4 strip |
 | `scripts/figures/make_fig11.py` | Fig. 11, PR curves of 13 detectors |
-| `scripts/figures/make_fig15.py` | Fig. 15, IPSD ROC of fourteen representations |
+| `scripts/figures/make_fig15.py` | Fig. 15, IPSD ROC of 14 representations |
 
 The `ipsd_*` scripts re-derive the cross-dataset numbers under the documented
 erosion, label-screening and operating-point protocols and write their own JSON.
-The paper reports the 1:2 balanced IPSD columns as zero-training transfer: the
+The paper reports the 1:2 balanced IPSD columns as training-free transfer: the
 descriptor constant is tied to the power scale, so one scalar calibration is
 applied to `Pm + Pv` and the expression is unchanged.
 
@@ -188,7 +188,7 @@ Current manuscript (six tables):
 | File | Paper item |
 |---|---|
 | `results/paper_tables/jstars_2026/Table_I.csv` | Table I — experimental parameters |
-| `Table_II.csv` | Table II — TCR of fourteen representations |
+| `Table_II.csv` | Table II — TCR of 14 representations |
 | `Table_III.csv` | Table III — PSDD detectors (P/R/mAP50/F1/Params/FLOPs/FPS) |
 | `Table_IV.csv` | Table IV — IPSD detectors (same columns) |
 | `Table_V.csv` | Table V — pixel-level AUC (%) on IPSD |
